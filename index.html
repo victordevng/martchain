@@ -1,0 +1,1229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MartChain Wallet</title>
+
+<style>
+:root {
+  --bg:#0b1020;
+  --panel:#141c30;
+  --panel2:#1b2740;
+  --text:#f4f7ff;
+  --muted:#8d9ab3;
+  --green:#27d9a1;
+  --red:#ff647c;
+  --border:#26334e;
+}
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+  padding-bottom:85px;
+}
+header {
+  padding:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+}
+.logo {
+  font-size:21px;
+  font-weight:900;
+  letter-spacing:1px;
+}
+.logo span {color:var(--green)}
+.header-btn {
+  background:var(--panel2);
+  border:1px solid var(--border);
+  color:white;
+  padding:9px 12px;
+  border-radius:10px;
+}
+main {
+  padding:18px;
+  max-width:600px;
+  margin:auto;
+}
+.page {display:none}
+.page.active {display:block}
+h2 {
+  font-size:22px;
+  margin-bottom:7px;
+}
+h3 {
+  font-size:16px;
+  margin-bottom:12px;
+}
+.subtitle {
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:20px;
+  line-height:1.5;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:16px;
+  margin-bottom:14px;
+}
+.balance-card {
+  background:linear-gradient(135deg,#142d3c,#14233b);
+  border:1px solid #24534e;
+}
+.balance-label {
+  color:#a6b8c9;
+  font-size:13px;
+}
+.balance {
+  font-size:32px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.green {color:var(--green)}
+.muted {color:var(--muted)}
+.small {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.5;
+}
+.network {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  cursor:pointer;
+}
+.network-left {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.coin {
+  width:43px;
+  height:43px;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  font-weight:bold;
+  font-size:17px;
+}
+.bdx {background:#164c42;color:#4fffc5}
+.btc {background:#53391b;color:#ffb74c}
+.sol {background:#392a61;color:#c7a5ff}
+.primary {
+  font-size:10px;
+  color:var(--green);
+  border:1px solid #286653;
+  padding:4px 7px;
+  border-radius:20px;
+}
+.status {
+  font-size:11px;
+  color:var(--muted);
+}
+.actions {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
+  margin:18px 0;
+}
+.action {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  color:white;
+  padding:13px 5px;
+  text-align:center;
+  cursor:pointer;
+  font-size:12px;
+}
+.action strong {
+  display:block;
+  color:var(--green);
+  font-size:20px;
+  margin-bottom:6px;
+}
+button {
+  cursor:pointer;
+  font-family:inherit;
+}
+.btn {
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:11px;
+  background:var(--green);
+  color:#071b17;
+  font-weight:bold;
+  margin-top:10px;
+}
+.btn.secondary {
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+}
+.btn.danger {
+  background:#492333;
+  color:#ff9cad;
+}
+input,select,textarea {
+  width:100%;
+  padding:13px;
+  margin:8px 0 13px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:#0e1729;
+  color:white;
+  outline:none;
+}
+label {
+  font-size:13px;
+  color:#bdc8da;
+}
+.row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.divider {
+  border-top:1px solid var(--border);
+  margin:15px 0;
+}
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#10182a;
+  border-top:1px solid var(--border);
+  display:flex;
+  justify-content:space-around;
+  padding:12px 3px;
+  z-index:10;
+}
+nav button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:11px;
+  padding:5px;
+}
+nav button.active {color:var(--green)}
+nav span {
+  display:block;
+  font-size:19px;
+  margin-bottom:4px;
+}
+.word-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin:15px 0;
+}
+.word {
+  background:#0d1729;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px 5px;
+  text-align:center;
+  font-size:12px;
+}
+.notice {
+  background:#352c1b;
+  border:1px solid #6b5427;
+  color:#f8d88d;
+  padding:12px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.5;
+  margin-bottom:14px;
+}
+.success {
+  background:#12372d;
+  border:1px solid #286653;
+  color:#83f5c8;
+  padding:12px;
+  border-radius:10px;
+  font-size:13px;
+  margin:12px 0;
+}
+.feature {
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.feature:last-child {border:0}
+.hidden {display:none!important}
+footer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">MART<span>CHAIN</span></div>
+  <button class="header-btn" onclick="showPage('settings')">⚙</button>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <h2>Welcome to MartChain</h2>
+  <p class="subtitle">Your multi-chain wallet dashboard.</p>
+
+  <div class="card balance-card">
+    <div class="balance-label">Total Portfolio Value</div>
+    <div class="balance">$0.00</div>
+    <div class="small">Demonstration balance · No real funds</div>
+  </div>
+
+  <div class="actions">
+    <button class="action" onclick="showPage('send')">
+      <strong>↑</strong>Send
+    </button>
+    <button class="action" onclick="showPage('receive')">
+      <strong>↓</strong>Receive
+    </button>
+    <button class="action" onclick="showPage('swap')">
+      <strong>⇄</strong>Swap
+    </button>
+    <button class="action" onclick="showPage('wallets')">
+      <strong>◈</strong>Wallets
+    </button>
+  </div>
+
+  <div class="row">
+    <h3>Your Networks</h3>
+    <button class="header-btn" onclick="showPage('engine')">Engine</button>
+  </div>
+
+  <div class="card network" onclick="openNetwork('beldex')">
+    <div class="network-left">
+      <div class="coin bdx">B</div>
+      <div>
+        <b>Beldex</b>
+        <div class="small">BDX · Primary network</div>
+      </div>
+    </div>
+    <span class="primary">PRIMARY</span>
+  </div>
+
+  <div class="card network" onclick="openNetwork('bitcoin')">
+    <div class="network-left">
+      <div class="coin btc">₿</div>
+      <div>
+        <b>Bitcoin</b>
+        <div class="small">BTC · Additional network</div>
+      </div>
+    </div>
+    <span class="status">Demo</span>
+  </div>
+
+  <div class="card network" onclick="openNetwork('solana')">
+    <div class="network-left">
+      <div class="coin sol">S</div>
+      <div>
+        <b>Solana</b>
+        <div class="small">SOL · Additional network</div>
+      </div>
+    </div>
+    <span class="status">Demo</span>
+  </div>
+
+  <div class="card">
+    <h3>MartChain Development</h3>
+    <p class="small">
+      Current stage: wallet interface and modular engine foundation.
+      Real blockchain integration is not yet implemented.
+    </p>
+    <button class="btn secondary" onclick="showPage('roadmap')">
+      View Development Roadmap
+    </button>
+  </div>
+</section>
+
+<!-- WALLETS -->
+<section id="wallets" class="page">
+  <h2>My Wallets</h2>
+  <p class="subtitle">Manage your MartChain wallet accounts.</p>
+
+  <div id="walletList">
+    <div class="card">
+      <p class="muted">No demonstration wallet created yet.</p>
+    </div>
+  </div>
+
+  <button class="btn" onclick="showPage('create')">+ Create Wallet</button>
+  <button class="btn secondary" onclick="showPage('import')">Import Wallet (Demo)</button>
+</section>
+
+<!-- CREATE WALLET -->
+<section id="create" class="page">
+  <h2>Create Wallet</h2>
+  <p class="subtitle">Create a demonstration MartChain wallet.</p>
+
+  <div class="notice">
+    Prototype only. This process does not generate real cryptographic keys
+    or a usable recovery phrase.
+  </div>
+
+  <label>Wallet Name</label>
+  <input id="walletName" placeholder="Enter wallet name">
+
+  <button class="btn" onclick="createWallet()">Continue</button>
+  <button class="btn secondary" onclick="showPage('wallets')">Cancel</button>
+</section>
+
+<!-- RECOVERY DEMO -->
+<section id="recovery" class="page">
+  <h2>Recovery Phrase Demonstration</h2>
+  <p class="subtitle">Example words to demonstrate the recovery screen layout.</p>
+
+  <div class="notice">
+    These are NOT a real recovery phrase. Never use these words to protect
+    funds or attempt to recover a real wallet.
+  </div>
+
+  <div class="word-grid" id="wordGrid"></div>
+
+  <button class="btn" onclick="confirmRecovery()">I Understand</button>
+</section>
+
+<!-- IMPORT -->
+<section id="import" class="page">
+  <h2>Import Wallet</h2>
+  <p class="subtitle">Demonstration import screen.</p>
+
+  <div class="notice">
+    Real wallet import is not implemented. Do not enter an actual recovery
+    phrase or private key here.
+  </div>
+
+  <label>Wallet Name</label>
+  <input id="importName" placeholder="Wallet name">
+
+  <label>Demo recovery phrase</label>
+  <textarea id="importPhrase" rows="3"
+    placeholder="Use example text only"></textarea>
+
+  <button class="btn" onclick="demoImport()">Continue</button>
+  <button class="btn secondary" onclick="showPage('wallets')">Cancel</button>
+</section>
+
+<!-- NETWORK DETAILS -->
+<section id="network" class="page">
+  <h2 id="networkTitle">Network</h2>
+  <p class="subtitle" id="networkSubtitle"></p>
+
+  <div class="card">
+    <div class="row">
+      <b>Network role</b>
+      <span id="networkRole" class="green"></span>
+    </div>
+    <div class="divider"></div>
+    <div class="feature">
+      <div class="small">Wallet address</div>
+      <p id="networkAddress">Not generated</p>
+    </div>
+    <div class="feature">
+      <div class="small">Balance</div>
+      <p>Not connected</p>
+    </div>
+    <div class="feature">
+      <div class="small">Account generation</div>
+      <p id="networkGeneration">Not implemented</p>
+    </div>
+    <div class="feature">
+      <div class="small">Transaction signing</div>
+      <p id="networkSigning">Not implemented</p>
+    </div>
+  </div>
+
+  <button class="btn secondary" onclick="showPage('send')">Send Demo</button>
+  <button class="btn secondary" onclick="showPage('receive')">Receive Demo</button>
+  <button class="btn secondary" onclick="showPage('engine')">View Engine</button>
+</section>
+
+<!-- ENGINE -->
+<section id="engine" class="page">
+  <h2>MartChain Wallet Engine</h2>
+  <p class="subtitle">
+    A modular architecture for supporting different blockchains.
+  </p>
+
+  <div class="notice">
+    These are software architecture definitions, not working blockchain
+    integrations. Each network still needs its own verified key derivation,
+    address generation, signing and network connection implementation.
+  </div>
+
+  <div id="engineNetworks"></div>
+
+  <div class="card">
+    <h3>Engine Architecture</h3>
+    <div class="feature">
+      <b>Wallet Manager</b>
+      <p class="small">Manages wallet records and account organisation.</p>
+    </div>
+    <div class="feature">
+      <b>Network Registry</b>
+      <p class="small">Stores supported blockchain definitions.</p>
+    </div>
+    <div class="feature">
+      <b>Chain Adapters</b>
+      <p class="small">Each blockchain gets its own implementation.</p>
+    </div>
+    <div class="feature">
+      <b>Transaction Manager</b>
+      <p class="small">Future component for transaction preparation and signing.</p>
+    </div>
+  </div>
+
+  <button class="btn secondary" onclick="showPage('roadmap')">
+    Development Roadmap
+  </button>
+</section>
+
+<!-- SEND -->
+<section id="send" class="page">
+  <h2>Send Cryptocurrency</h2>
+  <p class="subtitle">Demonstration transaction form.</p>
+
+  <div class="notice">
+    No transaction will be created or broadcast. Do not send funds to this prototype.
+  </div>
+
+  <label>Network</label>
+  <select id="sendNetwork">
+    <option value="beldex">Beldex (BDX)</option>
+    <option value="bitcoin">Bitcoin (BTC)</option>
+    <option value="solana">Solana (SOL)</option>
+  </select>
+
+  <label>Recipient Address</label>
+  <input id="recipient" placeholder="Demo address only">
+
+  <label>Amount</label>
+  <input id="amount" type="number" placeholder="0.00">
+
+  <button class="btn" onclick="previewTransaction()">Preview</button>
+  <div id="sendResult"></div>
+</section>
+
+<!-- RECEIVE -->
+<section id="receive" class="page">
+  <h2>Receive</h2>
+  <p class="subtitle">Receive screen demonstration.</p>
+
+  <div class="card">
+    <label>Select Network</label>
+    <select id="receiveNetwork" onchange="updateReceive()">
+      <option value="beldex">Beldex (BDX)</option>
+      <option value="bitcoin">Bitcoin (BTC)</option>
+      <option value="solana">Solana (SOL)</option>
+    </select>
+
+    <div class="divider"></div>
+    <div class="small">Your wallet address</div>
+    <p id="receiveAddress" class="green">Not generated</p>
+  </div>
+
+  <div class="notice">
+    A real receive address will only appear after the corresponding
+    blockchain account implementation is completed.
+  </div>
+</section>
+
+<!-- SWAP -->
+<section id="swap" class="page">
+  <h2>Swap</h2>
+  <p class="subtitle">Future multi-chain swap interface.</p>
+
+  <div class="notice">
+    Swapping is not implemented. No exchange or blockchain transaction occurs.
+  </div>
+
+  <div class="card">
+    <label>You Pay</label>
+    <select>
+      <option>BDX - Beldex</option>
+      <option>BTC - Bitcoin</option>
+      <option>SOL - Solana</option>
+    </select>
+    <input type="number" placeholder="Amount">
+
+    <div style="text-align:center;font-size:22px;color:#27d9a1">⇅</div>
+
+    <label>You Receive</label>
+    <select>
+      <option>BTC - Bitcoin</option>
+      <option>BDX - Beldex</option>
+      <option>SOL - Solana</option>
+    </select>
+    <input type="number" placeholder="Estimated amount" disabled>
+
+    <button class="btn" onclick="demoAction('Swap is not implemented yet.')">
+      Preview Swap
+    </button>
+  </div>
+</section>
+
+<!-- ACTIVITY -->
+<section id="activity" class="page">
+  <h2>Activity</h2>
+  <p class="subtitle">Your transaction history.</p>
+
+  <div class="card">
+    <p class="muted">No transactions yet.</p>
+    <p class="small">Real blockchain activity is not connected.</p>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+  <h2>Settings</h2>
+  <p class="subtitle">Manage your prototype preferences.</p>
+
+  <div class="card">
+    <h3>Security</h3>
+    <div class="feature">
+      <b>PIN Lock</b>
+      <p class="small">Prototype-only PIN interface.</p>
+      <button class="btn secondary" onclick="showPage('pin')">Manage PIN</button>
+    </div>
+    <div class="feature">
+      <b>Biometric Lock</b>
+      <p class="small">Not connected to Android biometrics.</p>
+      <button class="btn secondary" onclick="demoAction('Biometric authentication is not implemented.')">
+        Test Interface
+      </button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Wallet Engine</h3>
+    <p class="small">View supported network definitions and implementation status.</p>
+    <button class="btn secondary" onclick="showPage('engine')">Open Wallet Engine</button>
+  </div>
+
+  <div class="card">
+    <h3>About MartChain</h3>
+    <p class="small">Version 0.2.0 · Prototype</p>
+    <p class="small">Primary blockchain: Beldex</p>
+    <p class="small">Additional blockchains: Bitcoin and Solana</p>
+  </div>
+
+  <button class="btn danger" onclick="lockWallet()">Lock Demonstration App</button>
+</section>
+
+<!-- PIN -->
+<section id="pin" class="page">
+  <h2>Prototype PIN</h2>
+  <p class="subtitle">This is not production security.</p>
+
+  <div class="notice">
+    The demonstration PIN is stored only in JavaScript memory. It is not
+    encrypted, persistent or suitable for protecting cryptocurrency.
+  </div>
+
+  <label>Create or change PIN</label>
+  <input id="pinInput" type="password" inputmode="numeric" maxlength="6"
+    placeholder="Enter 4–6 digits">
+
+  <button class="btn" onclick="savePin()">Save Demo PIN</button>
+  <button class="btn secondary" onclick="showPage('settings')">Back</button>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap" class="page">
+  <h2>Development Roadmap</h2>
+  <p class="subtitle">The planned stages for building MartChain.</p>
+
+  <div class="card">
+    <div class="feature">
+      <span class="green">01 · Current foundation</span>
+      <h3>Wallet Interface</h3>
+      <p class="small">Dashboard, navigation, wallet records and network registry.</p>
+    </div>
+    <div class="feature">
+      <span class="green">02 · Next stage</span>
+      <h3>Beldex Integration</h3>
+      <p class="small">Verify official wallet standards, key derivation, address format and testnet support.</p>
+    </div>
+    <div class="feature">
+      <span class="muted">03 · Planned</span>
+      <h3>Bitcoin Integration</h3>
+      <p class="small">Implement Bitcoin-specific account derivation, addresses and transaction handling.</p>
+    </div>
+    <div class="feature">
+      <span class="muted">04 · Planned</span>
+      <h3>Solana Integration</h3>
+      <p class="small">Implement Solana-specific account generation and transaction handling.</p>
+    </div>
+    <div class="feature">
+      <span class="muted">05 · Planned</span>
+      <h3>Security and Testing</h3>
+      <p class="small">Testnet validation, secure key storage, independent security review and production readiness.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)">
+    <span>⌂</span>Home
+  </button>
+  <button onclick="showPage('wallets',this)">
+    <span>◈</span>Wallets
+  </button>
+  <button onclick="showPage('activity',this)">
+    <span>↕</span>Activity
+  </button>
+  <button onclick="showPage('settings',this)">
+    <span>⚙</span>Settings
+  </button>
+</nav>
+
+<footer>
+  MartChain · Prototype build · No real funds
+</footer>
+
+<script>
+/* =========================================
+   MARTCHAIN WALLET ENGINE
+   Demonstration architecture only
+========================================= */
+
+const MartChainEngine = {
+
+  version: "0.2.0",
+
+  wallet: null,
+
+  networks: {
+
+    beldex: {
+      id: "beldex",
+      name: "Beldex",
+      symbol: "BDX",
+      primary: true,
+      adapter: "BeldexAdapter",
+      accountGeneration: "Not implemented",
+      addressGeneration: "Not implemented",
+      transactionSigning: "Not implemented",
+      networkConnection: "Not connected",
+      status: "Architecture defined"
+    },
+
+    bitcoin: {
+      id: "bitcoin",
+      name: "Bitcoin",
+      symbol: "BTC",
+      primary: false,
+      adapter: "BitcoinAdapter",
+      accountGeneration: "Not implemented",
+      addressGeneration: "Not implemented",
+      transactionSigning: "Not implemented",
+      networkConnection: "Not connected",
+      status: "Architecture defined"
+    },
+
+    solana: {
+      id: "solana",
+      name: "Solana",
+      symbol: "SOL",
+      primary: false,
+      adapter: "SolanaAdapter",
+      accountGeneration: "Not implemented",
+      addressGeneration: "Not implemented",
+      transactionSigning: "Not implemented",
+      networkConnection: "Not connected",
+      status: "Architecture defined"
+    }
+
+  },
+
+  createWallet(name) {
+
+    const accounts = Object.values(this.networks).map(network => ({
+      networkId: network.id,
+      networkName: network.name,
+      symbol: network.symbol,
+      primary: network.primary,
+      address: null,
+      balance: null,
+      status: "Demo account record"
+    }));
+
+    this.wallet = {
+      id: "martchain-demo-" + Date.now(),
+      name: name,
+      type: "demonstration",
+      createdAt: new Date().toISOString(),
+      accounts: accounts
+    };
+
+    return this.wallet;
+  },
+
+  getNetworks() {
+    return Object.values(this.networks);
+  },
+
+  getWallet() {
+    return this.wallet;
+  }
+
+};
+
+
+/* =========================================
+   CHAIN ADAPTER PLACEHOLDERS
+
+   Each blockchain needs its own verified
+   implementation. These objects do not
+   generate keys or sign transactions.
+========================================= */
+
+const BeldexAdapter = {
+  networkId: "beldex",
+  implemented: false
+};
+
+const BitcoinAdapter = {
+  networkId: "bitcoin",
+  implemented: false
+};
+
+const SolanaAdapter = {
+  networkId: "solana",
+  implemented: false
+};
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+function showPage(page, button) {
+
+  document.querySelectorAll(".page").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  const target = document.getElementById(page);
+
+  if (target) {
+    target.classList.add("active");
+  }
+
+  document.querySelectorAll("nav button").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    const navButton = [...document.querySelectorAll("nav button")]
+      .find(item => item.getAttribute("onclick")?.includes("'" + page + "'"));
+
+    if (navButton) navButton.classList.add("active");
+  }
+
+  if (page === "engine") renderEngine();
+  if (page === "wallets") renderWallets();
+}
+
+
+/* =========================================
+   WALLET CREATION
+========================================= */
+
+function createWallet() {
+
+  const name = document.getElementById("walletName").value.trim();
+
+  if (!name) {
+    alert("Please enter a wallet name.");
+    return;
+  }
+
+  MartChainEngine.createWallet(name);
+
+  document.getElementById("walletName").value = "";
+
+  renderWallets();
+
+  showPage("recovery");
+  renderRecoveryWords();
+}
+
+
+/* =========================================
+   RECOVERY WORD DEMONSTRATION
+========================================= */
+
+function renderRecoveryWords() {
+
+  const demoWords = [
+    "apple", "bridge", "candle",
+    "drift", "eagle", "forest",
+    "garden", "harbor", "island",
+    "jungle", "kitten", "lemon"
+  ];
+
+  const grid = document.getElementById("wordGrid");
+
+  grid.innerHTML = "";
+
+  demoWords.forEach((word, index) => {
+
+    const item = document.createElement("div");
+
+    item.className = "word";
+    item.textContent = (index + 1) + ". " + word;
+
+    grid.appendChild(item);
+
+  });
+}
+
+
+function confirmRecovery() {
+
+  alert(
+    "Demonstration completed. No real recovery phrase or cryptographic wallet was created."
+  );
+
+  showPage("wallets");
+
+}
+
+
+/* =========================================
+   DEMONSTRATION IMPORT
+========================================= */
+
+function demoImport() {
+
+  const name = document.getElementById("importName").value.trim();
+  const phrase = document.getElementById("importPhrase").value.trim();
+
+  if (!name || !phrase) {
+    alert("Enter a demonstration wallet name and example text.");
+    return;
+  }
+
+  if (MartChainEngine.wallet) {
+    alert("A demonstration wallet already exists in this session.");
+    return;
+  }
+
+  MartChainEngine.createWallet(name);
+
+  document.getElementById("importName").value = "";
+  document.getElementById("importPhrase").value = "";
+
+  alert("Demo wallet record created. No real wallet was imported.");
+
+  renderWallets();
+  showPage("wallets");
+
+}
+
+
+/* =========================================
+   WALLET LIST
+========================================= */
+
+function renderWallets() {
+
+  const list = document.getElementById("walletList");
+  const wallet = MartChainEngine.getWallet();
+
+  list.innerHTML = "";
+
+  if (!wallet) {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const message = document.createElement("p");
+    message.className = "muted";
+    message.textContent = "No demonstration wallet created yet.";
+
+    card.appendChild(message);
+    list.appendChild(card);
+
+    return;
+  }
+
+  const card = document.createElement("div");
+  card.className = "card";
+
+  const title = document.createElement("h3");
+  title.textContent = wallet.name;
+
+  const type = document.createElement("p");
+  type.className = "small";
+  type.textContent = "Demonstration wallet · " + wallet.id;
+
+  card.appendChild(title);
+  card.appendChild(type);
+
+  wallet.accounts.forEach(account => {
+
+    const divider = document.createElement("div");
+    divider.className = "divider";
+
+    const row = document.createElement("div");
+    row.className = "row";
+
+    const name = document.createElement("span");
+    name.textContent = account.networkName + " (" + account.symbol + ")";
+
+    const status = document.createElement("span");
+    status.className = "small";
+    status.textContent = account.status;
+
+    row.appendChild(name);
+    row.appendChild(status);
+
+    card.appendChild(divider);
+    card.appendChild(row);
+
+  });
+
+  list.appendChild(card);
+
+}
+
+
+/* =========================================
+   NETWORK DETAILS
+========================================= */
+
+function openNetwork(id) {
+
+  const network = MartChainEngine.networks[id];
+
+  if (!network) return;
+
+  document.getElementById("networkTitle").textContent = network.name;
+
+  document.getElementById("networkSubtitle").textContent =
+    network.symbol + " · " + network.status;
+
+  document.getElementById("networkRole").textContent =
+    network.primary ? "Primary network" : "Additional network";
+
+  document.getElementById("networkAddress").textContent =
+    "Not generated";
+
+  document.getElementById("networkGeneration").textContent =
+    network.accountGeneration;
+
+  document.getElementById("networkSigning").textContent =
+    network.transactionSigning;
+
+  showPage("network");
+
+}
+
+
+/* =========================================
+   ENGINE SCREEN
+========================================= */
+
+function renderEngine() {
+
+  const container = document.getElementById("engineNetworks");
+
+  container.innerHTML = "";
+
+  MartChainEngine.getNetworks().forEach(network => {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const top = document.createElement("div");
+    top.className = "row";
+
+    const title = document.createElement("b");
+    title.textContent = network.name + " (" + network.symbol + ")";
+
+    const role = document.createElement("span");
+    role.className = network.primary ? "primary" : "status";
+    role.textContent = network.primary ? "PRIMARY" : "ADDITIONAL";
+
+    top.appendChild(title);
+    top.appendChild(role);
+
+    const adapter = document.createElement("p");
+    adapter.className = "small";
+    adapter.style.marginTop = "12px";
+    adapter.textContent = "Adapter: " + network.adapter;
+
+    const status = document.createElement("p");
+    status.className = "small";
+    status.textContent = "Status: " + network.status;
+
+    const connection = document.createElement("p");
+    connection.className = "small";
+    connection.textContent = "Connection: " + network.networkConnection;
+
+    const account = document.createElement("p");
+    account.className = "small";
+    account.textContent = "Account generation: " + network.accountGeneration;
+
+    const signing = document.createElement("p");
+    signing.className = "small";
+    signing.textContent = "Transaction signing: " + network.transactionSigning;
+
+    card.appendChild(top);
+    card.appendChild(adapter);
+    card.appendChild(status);
+    card.appendChild(connection);
+    card.appendChild(account);
+    card.appendChild(signing);
+
+    container.appendChild(card);
+
+  });
+
+}
+
+
+/* =========================================
+   SEND PREVIEW
+========================================= */
+
+function previewTransaction() {
+
+  const network = document.getElementById("sendNetwork").value;
+  const recipient = document.getElementById("recipient").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+
+  const result = document.getElementById("sendResult");
+
+  result.innerHTML = "";
+
+  if (!recipient || !Number.isFinite(amount) || amount <= 0) {
+    alert("Enter a demonstration recipient and a valid amount.");
+    return;
+  }
+
+  const card = document.createElement("div");
+  card.className = "success";
+
+  const title = document.createElement("b");
+  title.textContent = "Demonstration transaction preview";
+
+  const details = document.createElement("p");
+  details.style.marginTop = "8px";
+  details.textContent =
+    "Network: " + network.toUpperCase() +
+    " | Amount: " + amount +
+    " | Recipient: " + recipient;
+
+  const warning = document.createElement("p");
+  warning.style.marginTop = "8px";
+  warning.textContent =
+    "This is not a real transaction. Nothing has been signed or broadcast.";
+
+  card.appendChild(title);
+  card.appendChild(details);
+  card.appendChild(warning);
+
+  result.appendChild(card);
+
+}
+
+
+/* =========================================
+   RECEIVE
+========================================= */
+
+function updateReceive() {
+
+  document.getElementById("receiveAddress").textContent =
+    "Not generated — blockchain integration pending.";
+
+}
+
+updateReceive();
+
+
+/* =========================================
+   PIN DEMONSTRATION
+========================================= */
+
+let demoPin = null;
+
+function savePin() {
+
+  const pin = document.getElementById("pinInput").value;
+
+  if (!/^\d{4,6}$/.test(pin)) {
+    alert("Enter a PIN containing 4 to 6 digits.");
+    return;
+  }
+
+  demoPin = pin;
+
+  document.getElementById("pinInput").value = "";
+
+  alert("Demonstration PIN saved in memory only.");
+
+}
+
+
+function lockWallet() {
+
+  demoPin = null;
+
+  alert("Demonstration app locked. The prototype has no real wallet security.");
+
+  showPage("home");
+
+}
+
+
+/* =========================================
+   GENERAL DEMO ACTION
+========================================= */
+
+function demoAction(message) {
+  alert(message);
+}
+
+
+/* =========================================
+   INITIALISE
+========================================= */
+
+renderWallets();
+renderEngine();
+
+</script>
+
+</body>
+</html>
